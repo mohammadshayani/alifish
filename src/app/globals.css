@@ -1,33 +1,193 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* ===================================
+   Design System - Clean & Minimal
+   =================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Neutral Palette (Warm/Clean - "That Plate") */
+  --color-gray-50: #FBFBF9;
+  --color-gray-100: #F5F4EF;
+  --color-gray-200: #EFEEE5;
+  /* Hero Background */
+  --color-gray-300: #E4E2D6;
+  --color-gray-400: #D2CEC1;
+  --color-gray-500: #B0AC9E;
+  --color-gray-600: #8C897D;
+  --color-gray-700: #6B695F;
+  --color-gray-800: #4B4944;
+  --color-gray-900: #2E2D2A;
+  --color-gray-950: #1A1917;
+
+  /* Golden Orange Palette (Enhanced) */
+  --color-golden-orange-50: #FFF9F5;
+  --color-golden-orange-100: #FFE4D6;
+  --color-golden-orange-200: #FFC5AB;
+  --color-golden-orange-300: #FF9E7A;
+  --color-golden-orange-400: #FA7C52;
+  --color-golden-orange-500: #E05F36;
+  /* Hero Accent */
+  --color-golden-orange-600: #BE421F;
+  --color-golden-orange-700: #993116;
+  --color-golden-orange-800: #7A2814;
+  --color-golden-orange-900: #45160A;
+  --color-golden-orange-950: #260A04;
+
+  /* Brand Colors */
+  --color-terracotta: #E05F36;
+  /* Unified with Golden Orange 500 */
+  --color-ocean: #008f98;
+  /* Hero Teal */
+
+  /* Accent - Set to Orange */
+  --color-accent: var(--color-golden-orange-500);
+  --color-accent-hover: var(--color-golden-orange-600);
+
+  /* Semantic */
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+
+  /* Light Theme */
+  --bg: #ffffff;
+  --bg-secondary: var(--color-golden-orange-50);
+  /* Soft orange background */
+  --text: var(--color-gray-900);
+  --text-secondary: var(--color-gray-600);
+  --border: transparent;
+  /* Remove default borders for luxury feel */
+  --border-light: var(--color-golden-orange-100);
+  /* For subtle separation */
+  --card-bg: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.dark {
+  /* Dark Theme */
+  --bg: var(--color-gray-900);
+  --bg-secondary: var(--color-gray-800);
+  --text: var(--color-gray-50);
+  --text-secondary: var(--color-gray-400);
+  --border: var(--color-gray-800);
+  --border-light: var(--color-gray-800);
+  --card-bg: var(--color-gray-800);
+  --color-accent: var(--color-golden-orange-500);
+  --color-accent-hover: var(--color-golden-orange-400);
+}
+
+/* ===================================
+   Base
+   =================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* Dynamic viewport for mobile */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Page Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: ease;
+}
+
+::view-transition-old(root) {
+  animation-name: fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: fade-in;
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
   }
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Ensure footer sticks to bottom and layout is stable */
+.main-wrapper {
+  flex: 1 0 auto;
+  min-height: calc(100vh - 80px);
+  /* Minimum height = viewport - footer approx */
+  min-height: calc(100dvh - 80px);
+  padding-top: 120px;
+  display: flex;
+  flex-direction: column;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
+/* Prevent layout shift during page loading */
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   margin: 0;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+h1 {
+  font-size: 3rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0;
+  color: var(--text-secondary);
 }
 
 a {
@@ -35,8 +195,248 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ===================================
+   Layout
+   =================================== */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  /* Wider for luxury feel */
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 24px;
   }
+}
+
+.section {
+  padding: 120px 0;
+  /* More whitespace */
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 0;
+  }
+}
+
+/* ===================================
+   Buttons
+   =================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--text);
+}
+
+/* ===================================
+   Cards
+   =================================== */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+/* ===================================
+   Forms
+   =================================== */
+.input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--text);
+}
+
+.input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* ===================================
+   Product Card
+   =================================== */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-card-image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-card-image img {
+  transform: scale(1.05);
+}
+
+.product-card-info {
+  padding: 16px 0;
+}
+
+.product-card-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.product-card-price {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ===================================
+   Header
+   =================================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.header.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--border);
+}
+
+.dark .header.scrolled {
+  background: rgba(23, 23, 23, 0.95);
+}
+
+/* ===================================
+   Swiper Overrides
+   =================================== */
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-slide {
+  background: var(--bg-secondary);
+}
+
+.swiper-pagination-bullet {
+  background: var(--text);
+  opacity: 0.3;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+/* ===================================
+   Animations
+   =================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease forwards;
+}
+
+/* ===================================
+   Utility
+   =================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
 }

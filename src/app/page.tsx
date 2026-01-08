@@ -1,66 +1,51 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { Hero } from "@/components/home/Hero";
+import { TrustBadges } from "@/components/home/TrustBadges";
+import { HotSale } from "@/components/home/HotSale";
+import { Categories } from "@/components/home/Categories";
+import { CategoryShowcase } from "@/components/home/CategoryShowcase";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
-export default function Home() {
+async function getHeroSlides() {
+  try {
+    const supabase = getSupabaseAdmin();
+    const { data } = await supabase
+      .from("hero_slides")
+      .select("*")
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true });
+    return data || [];
+  } catch (error) {
+    console.error("Failed to fetch hero slides:", error);
+    return [];
+  }
+}
+
+export default async function HomePage() {
+  const slides = await getHeroSlides();
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="min-h-screen">
+      <Navbar />
+
+      {/* Hero */}
+      <Hero slides={slides} />
+
+      {/* Trust Badges */}
+      <TrustBadges />
+
+      {/* Categories - 3D Gallery (Restored) */}
+      <Categories />
+
+      {/* Category Showcase (Disabled) */}
+      {/* <CategoryShowcase /> */}
+
+      {/* Hot Sale - Tab Based */}
+      <HotSale />
+
+      {/* Footer with Newsletter */}
+      <Footer />
+    </main>
   );
 }
